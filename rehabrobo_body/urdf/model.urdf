@@ -1,0 +1,163 @@
+<?xml version="1.0"?>
+<!-- Walking robot prototype URDF (base + symmetric left/right 3-DOF legs) -->
+<robot name="simple_robot">
+
+  <!-- MAIN BODY -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.4 0.7 0.3"/>
+      </geometry>
+      <!-- base located at z = 1 in world (as you requested) -->
+      <origin rpy="0 0 0" xyz="0 0 1"/>
+      <material name="green">
+        <color rgba="0 1 0 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- ========== RIGHT LEG CHAIN ==========
+       right_hip_joint (on underside / right side of base)
+       -> right_thigh (cylinder)
+       -> right_knee_joint
+       -> right_leg (cylinder)
+       -> right_ankle_joint
+       -> right_foot (short cylinder)
+  ======================================= -->
+
+  <!-- Right hip joint: located on underside, slightly inset from edge -->
+  <joint name="right_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="right_thigh"/>
+    <!-- place hip near underside and to the right: y negative = right -->
+    <origin rpy="0 0 0" xyz="0 -0.25 0.85"/>
+    <!-- hip rotates about x (swing forward/back) -->
+    <axis xyz="0 1 0"/>
+    <limit effort="200" velocity="1.5" lower="-1.57" upper="1.57"/>
+  </joint>
+
+  <link name="right_thigh">
+    <visual>
+      <!-- cylinder oriented along link Z (vertical). length = thigh_length -->
+      <geometry>
+        <cylinder length="0.45" radius="0.06"/>
+      </geometry>
+      <!-- origin: center of the cylinder is half-length below the hip joint -->
+      <origin rpy="0 0 0" xyz="0 0 -0.225"/>
+      <material name="yellow">
+        <color rgba="1 1 0 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Knee joint at bottom of thigh -->
+  <joint name="right_knee_joint" type="revolute">
+    <parent link="right_thigh"/>
+    <child link="right_leg"/>
+    <!-- knee located one thigh length below thigh top -->
+    <origin rpy="0 0 0" xyz="0 0 -0.45"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="200" velocity="2.0" lower="-0.1" upper="2.0"/>
+  </joint>
+
+  <link name="right_leg">
+    <visual>
+      <geometry>
+        <cylinder length="0.45" radius="0.06"/>
+      </geometry>
+      <!-- center of leg cylinder -->
+      <origin rpy="0 0 0" xyz="0 0 -0.225"/>
+      <material name="blue">
+        <color rgba="0 0 1 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Ankle joint at bottom of leg -->
+  <joint name="right_ankle_joint" type="revolute">
+    <parent link="right_leg"/>
+    <child link="right_foot"/>
+    <!-- ankle located at end of leg -->
+    <origin rpy="0 0 0" xyz="0 0 -0.45"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="2.0" lower="-0.5" upper="0.5"/>
+  </joint>
+
+  <link name="right_foot">
+    <visual>
+      <!-- short cylinder for foot -->
+      <geometry>
+        <cylinder length="0.05" radius="0.1"/>
+      </geometry>
+      <!-- center of foot cylinder placed half-length below ankle -->
+      <origin rpy="0 0 0" xyz="0 0 -0.018"/>
+      <material name="gray">
+        <color rgba="0.6 0.6 0.6 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- ========== LEFT LEG CHAIN (mirror of right) ========== -->
+
+  <joint name="left_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="left_thigh"/>
+    <!-- left side uses positive y -->
+    <origin rpy="0 0 0" xyz="0 0.25 0.85"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="200" velocity="1.5" lower="-1.57" upper="1.57"/>
+  </joint>
+
+  <link name="left_thigh">
+    <visual>
+      <geometry>
+        <cylinder length="0.45" radius="0.06"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 -0.225"/>
+      <material name="yellow">
+        <color rgba="1 1 0 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="left_knee_joint" type="revolute">
+    <parent link="left_thigh"/>
+    <child link="left_leg"/>
+    <origin rpy="0 0 0" xyz="0 0 -0.45"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="200" velocity="2.0" lower="-0.1" upper="2.0"/>
+  </joint>
+
+  <link name="left_leg">
+    <visual>
+      <geometry>
+        <cylinder length="0.45" radius="0.06"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 -0.225"/>
+      <material name="blue">
+        <color rgba="0 0 1 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="left_ankle_joint" type="revolute">
+    <parent link="left_leg"/>
+    <child link="left_foot"/>
+    <origin rpy="0 0 0" xyz="0 0 -0.45"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="2.0" lower="-0.5" upper="0.5"/>
+  </joint>
+
+  <link name="left_foot">
+    <visual>
+      <geometry>
+        <cylinder length="0.05" radius="0.1"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 -0.018"/>
+      <material name="gray">
+        <color rgba="0.6 0.6 0.6 1"/>
+      </material>
+    </visual>
+  </link>
+
+</robot>
